@@ -1,4 +1,4 @@
-import { capabilities } from "../data/profile-data"
+import { capabilities, professionalSummary } from "../data/profile-data"
 import { ScrollReveal } from "./scroll-reveal"
 import { SectionHeading } from "./section-heading"
 
@@ -29,10 +29,11 @@ export function AboutSection() {
         <ScrollReveal variant="horizontal-left">
           <div className="about-copy">
             <SectionHeading
-              title={<>Más que solo <span>código.</span></>}
-              description="Soy Ingeniero en Tecnologías de la Información con experiencia profesional construyendo y evolucionando aplicaciones web en producción."
+              title="Más que solo"
+              accent="código."
+              description={professionalSummary}
             />
-            <p>Trabajo cerca de usuarios y especialistas para entender procesos, convertir reglas de negocio en software mantenible y acompañar la solución desde la base de datos hasta el despliegue.</p>
+            <p>Trabajo con usuarios y especialistas para entender sus procesos y validar las soluciones. Participo desde el análisis y el modelado relacional hasta las pruebas, el despliegue y el mantenimiento en Linux. Mis fundamentos de nube están respaldados por la certificación AWS Certified Cloud Practitioner.</p>
             <a className="outline-action" href="#experience">Conocer mi experiencia <span>→</span></a>
           </div>
         </ScrollReveal>

@@ -31,25 +31,27 @@ export function Portfolio() {
   }, [])
 
   return (
-    <div className="min-h-screen overflow-clip">
+    <div className="portfolio-shell min-h-screen overflow-clip">
+      <AnimatedBackground />
       {showLoader ? (
         <ViewTransition exit="fade-out" default="none">
           <PortfolioLoader onComplete={completeIntro} />
         </ViewTransition>
       ) : null}
-      <a className="skip-link" href="#main-content">Saltar al contenido</a>
-      <AnimatedBackground />
-      <CustomCursor />
-      <Navigation />
-      <main id="main-content">
-        <HomeSection />
-        <AboutSection />
-        <GithubActivity />
-        <ProjectsSection />
-        <ExperienceSection />
-        <SkillsSection />
-        <ContactSection />
-      </main>
+      <div className="portfolio-content" inert={showLoader}>
+        <a className="skip-link" href="#main-content">Saltar al contenido</a>
+        <CustomCursor />
+        <Navigation />
+        <main id="main-content">
+          <HomeSection ready={!showLoader} />
+          <AboutSection />
+          <GithubActivity />
+          <ProjectsSection />
+          <ExperienceSection />
+          <SkillsSection />
+          <ContactSection />
+        </main>
+      </div>
     </div>
   )
 }

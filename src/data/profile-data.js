@@ -20,11 +20,8 @@ export const navigationItems = [
   { id: "contact", label: "Contacto" },
 ]
 
-export const highlights = [
-  { value: "2 años", label: "experiencia profesional" },
-  { value: "8+", label: "sistemas en producción y evolución" },
-  { value: "Full stack", label: "del requerimiento al despliegue" },
-]
+export const professionalSummary =
+  "Desarrollador Full Stack con experiencia construyendo, manteniendo y modernizando aplicaciones web en producción con React, TypeScript, C#/.NET, Node.js y Express."
 
 export const capabilities = [
   {
@@ -35,7 +32,7 @@ export const capabilities = [
   },
   {
     eyebrow: "Ingeniería",
-    title: "Evolución sin interrupciones",
+    title: "Modernización de sistemas",
     description:
       "Trabajo sobre sistemas productivos y legacy, preservando la operación mientras modernizo módulos y procesos.",
   },
@@ -43,7 +40,7 @@ export const capabilities = [
     eyebrow: "Infraestructura",
     title: "Despliegue con contexto",
     description:
-      "Administro entornos Linux con Docker, Nginx, SSL y AWS para llevar el software más allá de localhost.",
+      "Despliego y mantengo aplicaciones en Linux con Docker y Nginx. En FitAdminPro administro la infraestructura en AWS.",
   },
 ]
 
@@ -51,38 +48,42 @@ export const experiences = [
   {
     role: "Full Stack Developer",
     company: "Gobierno del Estado de Hidalgo",
-    period: "Jul 2025 — Actualidad",
+    kind: "full-stack",
+    startMonth: "2025-07",
+    endMonth: null,
     summary:
-      "Responsabilidad end-to-end sobre sistemas institucionales: análisis con usuarios, diseño de datos, backend, frontend, pruebas, despliegue y mantenimiento.",
+      "Desarrollo y mantengo sistemas institucionales en producción. Levanto requerimientos con usuarios, modelo datos, implemento reglas de negocio en APIs e interfaces administrativas y valido los cambios antes del despliegue.",
     outcomes: [
-      "Desarrollo de un sistema de proyectos y tareas en producción para aproximadamente 20 usuarios, con Kanban, WebSockets y notificaciones.",
-      "Modernización de un inventario tecnológico y migración MongoDB → PostgreSQL con limpieza, deduplicación y normalización de decenas de miles de registros.",
-      "Evolución de una plataforma clínica en producción con agenda, expedientes y módulos de Nutrición y Psicología.",
+      "Mantengo un sistema de evaluaciones en Symfony y resuelvo con usuarios incidencias de organigramas, adscripciones y registros de personal.",
+      "Automaticé respaldos semanales de PostgreSQL en Linux con Bash y systemd, cifrado GPG, transferencia SFTP con acceso restringido, verificación SHA-256 y avisos SMTP.",
+      "Actualicé los runtimes de Node.js y PHP en servidores Linux y migré una API entre servidores con PM2 y Nginx.",
     ],
     technologies: ["React", "TypeScript", "Node.js", ".NET", "PostgreSQL", "Docker"],
   },
   {
     role: "Desarrollador .NET",
     company: "JC&JF Cargo",
-    period: "Sep 2024 — Jul 2025",
+    kind: "dotnet",
+    startMonth: "2024-09",
+    endMonth: "2025-07",
     summary:
-      "Ownership funcional de un módulo operativo independiente dentro de una plataforma de logística y comercio exterior.",
+      "Estuve a cargo de un módulo operativo de logística y comercio exterior. Validé los cambios con usuarios operativos y especialistas.",
     outcomes: [
-      "Evolución de flujos de revalidación, tránsito, salidas, previos y generación de tickets junto a usuarios operativos.",
-      "Integración de una biblioteca CFDI al flujo de facturación y generación de reportes PDF/Excel.",
-      "Modernización gradual de componentes legacy en ASP.NET Web Forms hacia soluciones .NET modernas.",
+      "Evolucioné flujos de revalidación, tránsito, salidas, previos y generación de tickets.",
+      "Integré CFDI a facturación, generé reportes PDF y Excel y modernicé componentes de ASP.NET Web Forms.",
     ],
     technologies: ["C#", ".NET 6", "ASP.NET Core MVC", "EF Core", "SQL Server"],
   },
   {
     role: "Estancia profesional",
     company: "Gobierno del Estado de Hidalgo",
-    period: "Abr 2024 — Jun 2024",
+    kind: "internship",
+    startMonth: "2024-04",
+    endMonth: "2024-06",
     summary:
       "Construcción de una plataforma documental que continuó en operación después de la estancia profesional.",
     outcomes: [
-      "Registro, revisión y dictaminación de solicitudes con carga de documentos PDF y validaciones de CURP.",
-      "Clasificación de archivos y descarga masiva ZIP para un volumen aproximado de 150 solicitudes diarias.",
+      "Implementé el registro y dictamen de solicitudes, con carga, clasificación y descarga masiva de documentos para un volumen aproximado de 150 solicitudes diarias.",
     ],
     technologies: ["PHP", "Symfony", "PostgreSQL", "JavaScript"],
   },
@@ -90,25 +91,35 @@ export const experiences = [
 
 export const projects = [
   {
-    kind: "Producto independiente",
+    kind: "Proyecto independiente de AcaBeck · desde abr 2026",
     title: "FitAdminPro",
     description:
-      "Plataforma multi-tenant para administrar gimnasios. Construí prácticamente todo el frontend y gestiono la infraestructura cloud; el piloto real administra cerca de 110 miembros.",
-    impact: "Cliente piloto en operación",
+      "Construí casi todo el frontend de esta plataforma multi-tenant, con una base de datos por gimnasio. Implementé el onboarding y los flujos de miembros y sucursales conectados a APIs REST. Administro el despliegue en AWS EC2 con Docker Compose y he implementado flujos de CI/CD con GitHub Actions.",
+    impact: "Cliente piloto en operación · cerca de 110 miembros administrados",
     technologies: ["React", "TypeScript", ".NET 8", "PostgreSQL", "AWS", "Docker"],
     demo: "https://fitadminpro.acabeck.com/login",
     accent: "cyan",
     images: [
-      "/imgs/fit-admin-pro/dashboard_fitadmin.png",
-      "/imgs/fit-admin-pro/configuracion_fitadmin.png",
+      { src: "/imgs/fit-admin-pro/dashboard_fitadmin.png", alt: "Dashboard de FitAdminPro", width: 1887, height: 927 },
+      { src: "/imgs/fit-admin-pro/configuracion_fitadmin.png", alt: "Configuración de FitAdminPro", width: 1676, height: 932 },
     ],
+  },
+  {
+    kind: "Evolución de un sistema en producción",
+    title: "Plataforma de servicios clínicos",
+    description:
+      "Desarrollé los módulos de Psicología y Nutrición sobre una plataforma en producción. Los integré con el servicio médico mediante un expediente compartido y una agenda con horarios administrables, disponibilidad por especialista, bloqueos y reprogramación de citas.",
+    detail: "En Nutrición incorporé mediciones antropométricas, históricos por consulta, recuperación de borradores, cálculo de macronutrientes y elaboración de planes alimenticios.",
+    inProgress: "Inventario de medicamentos vinculado al consumo registrado en consultas.",
+    technologies: ["React", "TypeScript", "Vite", "Express", "Sequelize"],
+    accent: "cyan",
   },
   {
     kind: "Caso de producción",
     title: "Gestión de proyectos y tareas",
     description:
-      "Aplicación full stack con proyectos, tareas, subtareas, tablero Kanban, dashboards, trazabilidad, 2FA/TOTP y comunicación en tiempo real.",
-    impact: "~20 usuarios internos",
+      "Desarrollé el sistema Full Stack para centralizar proyectos, tareas y subtareas. Implementé Kanban con arrastre, tableros de avance e historial, actualizaciones por WebSockets, avisos mediante Firebase Cloud Messaging y 2FA/TOTP con enrolamiento por QR.",
+    impact: "En producción · aproximadamente 20 usuarios internos",
     technologies: ["React", "Node.js", "Express", "PostgreSQL", "WebSockets", "FCM"],
     accent: "violet",
   },
@@ -116,35 +127,60 @@ export const projects = [
     kind: "Modernización de datos",
     title: "Inventario tecnológico",
     description:
-      "Migración por lotes desde MongoDB hacia un modelo relacional normalizado, con deduplicación, catálogos cacheados y validación progresiva por ambientes.",
-    impact: "Decenas de miles de registros",
+      "Modernicé el inventario y desarrollé un proceso en Python para limpiar, deduplicar y migrar datos de MongoDB a PostgreSQL por lotes. El modelo relacional usa claves foráneas y la API integra servicios, repositorios y transacciones con Unit of Work.",
+    detail: "La aplicación incorpora autenticación JWT en cookies HttpOnly, acceso por roles, tableros y reportes. Los cambios de esquema y datos iniciales se versionan con migraciones y seeders.",
+    impact: "Decenas de miles de registros en el modelo resultante",
     technologies: ["Python", "PostgreSQL", "Sequelize", "React", "Express"],
     accent: "amber",
+  },
+  {
+    kind: "Modernización de software",
+    title: "Plataforma de financiamiento educativo",
+    description:
+      "Participo en la reingeniería de un sistema heredado en Symfony. Analizo procesos con usuarios, reviso reglas de negocio y rediseño el modelo de datos para digitalizar el seguimiento de solicitudes, actualizar expedientes y automatizar comunicaciones por correo.",
+    inProgress: "Reingeniería e implementación de los flujos administrativos.",
+    technologies: ["Symfony", "React", "Vite", "TypeScript", "Express", "Sequelize"],
+    accent: "violet",
   },
 ]
 
 export const skillGroups = [
   {
     title: "Frontend",
-    description: "Interfaces modulares, accesibles y conectadas a APIs.",
+    description: "Interfaces administrativas, formularios complejos, gestión de estado e integración de APIs REST.",
     skills: ["React", "TypeScript", "JavaScript", "Vite", "React Router", "Tailwind CSS"],
   },
   {
     title: "Backend",
-    description: "APIs, reglas de negocio, autenticación e integraciones.",
+    description: "APIs modulares, servicios y repositorios. Autenticación JWT, cookies HttpOnly, roles y 2FA/TOTP.",
     skills: ["C#", ".NET 8", "ASP.NET Core", "Node.js", "Express", "PHP / Symfony"],
   },
   {
     title: "Datos",
-    description: "Modelado relacional, migraciones y transacciones.",
-    skills: ["PostgreSQL", "SQL Server", "MongoDB", "EF Core", "Sequelize", "LINQ"],
+    description: "SQL aplicado a modelado relacional, normalización, integridad referencial, migraciones y transacciones.",
+    note: "Vistas, procedimientos almacenados, funciones e índices aplicados principalmente durante la formación y la primera etapa profesional.",
+    skills: ["SQL", "PostgreSQL", "SQL Server", "MongoDB", "EF Core", "Sequelize", "LINQ", "Python"],
   },
   {
-    title: "Cloud & Delivery",
-    description: "Operación y despliegues controlados en infraestructura real.",
-    skills: ["AWS EC2", "Docker", "Nginx", "Linux", "SSL / TLS", "Git / GitHub"],
+    title: "Infraestructura y nube",
+    description: "Despliegues en Linux y AWS EC2, CI/CD con GitHub Actions y automatización de respaldos con Bash y systemd.",
+    skills: ["AWS EC2", "Docker", "Docker Compose", "Nginx", "Linux", "PM2", "SSL / TLS", "GitHub Actions"],
   },
 ]
+
+export const professionalCertification = {
+  title: "AWS Certified Cloud Practitioner",
+  exam: "CLF-C02",
+  issuer: "Amazon Web Services",
+  date: "Noviembre de 2026",
+}
+
+export const education = {
+  period: "Sep 2021 — Dic 2024",
+  title: "Ingeniería en Tecnologías de la Información",
+  school: "Universidad Politécnica Metropolitana de Hidalgo",
+  status: "Título y cédula profesional",
+}
 
 export const credentials = [
   {

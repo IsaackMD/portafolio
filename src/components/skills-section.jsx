@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { skillGroups } from "../data/profile-data"
 import { ScrollReveal } from "./scroll-reveal"
 import { SectionHeading } from "./section-heading"
@@ -23,33 +24,47 @@ const iconMap = {
   LINQ: "/icons/linq.svg",
   "AWS EC2": "/icons/aws-ec2.svg",
   Docker: "/icons/docker.svg",
+  "Docker Compose": "/icons/docker.svg",
   Nginx: "/icons/nginx.svg",
   Linux: "/icons/linux.svg",
   "SSL / TLS": "/icons/ssl-tls.svg",
-  "Git / GitHub": "/icons/github.svg",
+  "GitHub Actions": "/icons/github.svg",
 }
 
 function TechnologyChip({ item }) {
   return (
     <div className="skill-chip">
-      <img src={iconMap[item.skill]} alt="" width="22" height="22" loading="lazy" />
+      {iconMap[item.skill] ? <img src={iconMap[item.skill]} alt="" width="22" height="22" loading="lazy" /> : null}
       <strong>{item.skill}</strong>
     </div>
   )
 }
 
 export function SkillsSection() {
+  const [paused, setPaused] = useState(false)
   const skills = skillGroups.flatMap((group) => group.skills.map((skill) => ({ skill, group: group.title })))
-  const rows = [skills.slice(0, 8), skills.slice(8, 16), skills.slice(16)]
+  const rowSize = Math.ceil(skills.length / 3)
+  const rows = [skills.slice(0, rowSize), skills.slice(rowSize, rowSize * 2), skills.slice(rowSize * 2)]
 
   return (
     <section id="skills" className="section-shell console-section skills-section">
       <div className="section-marker">Stack técnico</div>
       <div className="skills-heading">
-        <ScrollReveal><SectionHeading title={<>Herramientas con las que <span>construyo.</span></>} description="Un stack en evolución, elegido por el problema y no por la moda." /></ScrollReveal>
+        <ScrollReveal><SectionHeading title={<>Herramientas con las que <span>construyo.</span></>} description="Del desarrollo de interfaces y APIs al modelado de datos y la operación en producción." /></ScrollReveal>
       </div>
-      <ScrollReveal className="skills-streams" variant="scale">
-        <p className="sr-only">Tecnologías: {skills.map(({ skill }) => skill).join(", ")}.</p>
+      <div className="skills-context">
+        {skillGroups.map((group) => (
+          <div key={group.title}>
+            <h3>{group.title}</h3>
+            <p>{group.description}</p>
+            {group.note ? <p>{group.note}</p> : null}
+          </div>
+        ))}
+      </div>
+      <button className="skills-motion-toggle outline-action" type="button" aria-controls="skills-streams" aria-pressed={paused} onClick={() => setPaused((current) => !current)}>
+        Ver stack sin animación
+      </button>
+      <div id="skills-streams" className={`skills-streams${paused ? " skills-streams--paused" : ""}`}>
         {rows.map((row, rowIndex) => (
           <div className={`skills-stream skills-stream--${rowIndex % 2 === 0 ? "forward" : "reverse"}`} key={rowIndex}>
             <div className="skills-track">
@@ -62,7 +77,7 @@ export function SkillsSection() {
             </div>
           </div>
         ))}
-      </ScrollReveal>
+      </div>
     </section>
   )
 }

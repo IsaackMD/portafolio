@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { AsciiBackground } from "./ascii-background"
 import { DatabaseLoader } from "./database-loader"
 import { LoadingMessages } from "./loading-messages"
 
@@ -42,7 +41,6 @@ export function PortfolioLoader({ onComplete }) {
 
   return (
     <div className="portfolio-loader" aria-label="Inicializando portfolio">
-      <AsciiBackground />
       <div className="portfolio-loader__content">
         <DatabaseLoader progress={Math.round(progress)} />
         <LoadingMessages index={messageIndex} />

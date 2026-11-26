@@ -1,5 +1,5 @@
 import { ArrowUpRight, ExternalLink } from "lucide-react"
-import { projects } from "../data/profile-data"
+import { profile, projects } from "../data/profile-data"
 import { ScrollReveal } from "./scroll-reveal"
 import { SectionHeading } from "./section-heading"
 
@@ -7,8 +7,9 @@ function ProjectVisual({ project }) {
   if (project.images?.length) {
     return (
       <div className="project-visual project-visual--screenshots">
-        <img src={project.images[0]} alt="Dashboard de FitAdminPro" loading="lazy" />
-        <img src={project.images[1]} alt="Configuración de FitAdminPro" loading="lazy" />
+        {project.images.map(({ src, alt, width, height }) => (
+          <img key={src} src={src} alt={alt} width={width} height={height} loading="lazy" />
+        ))}
       </div>
     )
   }
@@ -32,7 +33,11 @@ function ProjectCard({ project, index }) {
         <div className="project-card__meta"><span>{project.kind}</span><strong>0{index + 1}</strong></div>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
-        <div className="project-card__impact">{project.impact}</div>
+        {project.detail ? <p>{project.detail}</p> : null}
+        {project.impact ? <div className="project-card__impact">{project.impact}</div> : null}
+        {project.inProgress ? (
+          <p className="project-card__progress"><strong>En desarrollo</strong> {project.inProgress}</p>
+        ) : null}
         <div className="tag-list">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
         {project.demo ? <a className="text-link" href={project.demo} target="_blank" rel="noreferrer">Ver demo <ExternalLink /></a> : null}
       </div>
@@ -47,13 +52,13 @@ export function ProjectsSection() {
       <div className="section-split">
         <ScrollReveal>
           <div>
-            <SectionHeading title={<>Proyectos con <span>contexto.</span></>} description="Productos y casos que muestran cómo pienso, construyo y llevo soluciones a operación." />
-            <a className="outline-action" href="https://github.com/IsaackMD" target="_blank" rel="noreferrer">Ver GitHub <ArrowUpRight /></a>
+            <SectionHeading title="Proyectos con" accent="contexto." description="Productos y casos que muestran cómo pienso, construyo y llevo soluciones a operación." />
+            <a className="outline-action" href={profile.github} target="_blank" rel="noreferrer">Ver GitHub <ArrowUpRight /></a>
           </div>
         </ScrollReveal>
         <div className="projects-list">
           {projects.map((project, index) => (
-            <ScrollReveal key={project.title} variant={index % 2 === 0 ? "horizontal-right" : "horizontal-left"} delay={index * 90}>
+            <ScrollReveal key={project.title} variant={index % 2 === 0 ? "horizontal-right" : "horizontal-left"} delay={index % 2 === 0 ? 0 : 90}>
               <ProjectCard project={project} index={index} />
             </ScrollReveal>
           ))}

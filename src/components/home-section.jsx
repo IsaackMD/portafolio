@@ -1,8 +1,11 @@
 import { Download, Github, Linkedin, Mail, MapPin } from "lucide-react"
 import { profile } from "../data/profile-data"
+import { TypewriterText } from "./typewriter-text"
 import { Button } from "./ui/button"
 
-export function HomeSection() {
+const specialties = ["Desarrollo de APIs", "Modelado relacional", "Automatización en Linux", "Desarrollo de APIs"]
+
+export function HomeSection({ ready }) {
   return (
     <section id="hero" className="hero-section section-shell">
       <div className="hero-stage">
@@ -20,7 +23,8 @@ export function HomeSection() {
           <div className="hero-profile__copy">
             <div className="status-pill"><span /> Disponible para oportunidades</div>
             <p className="hero-kicker">Kevin Isaac Sánchez Benítez</p>
-            <h1>Full Stack <strong>Developer.</strong></h1>
+            <h1>Full Stack <strong><TypewriterText text="Developer." ready={ready} typeMs={40} delayMs={80} /></strong></h1>
+            <TypewriterText phrases={specialties} ready={ready} typeMs={53} eraseMs={31} holdMs={1850} delayMs={620} cursor />
             <p>React, .NET y Node.js para convertir requerimientos reales en software que llega a producción.</p>
             <div className="hero-meta">
               <span><MapPin /> Pachuca de Soto, México</span>

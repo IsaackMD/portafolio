@@ -13,11 +13,9 @@ const shapes = [
 function DotArt({ text }) {
   return text.split("\n").map((line, lineIndex) => (
     <span className="ascii-background__line" key={`${line}-${lineIndex}`}>
-      {line.split("").map((character, characterIndex) => (
-        <span className={character === "+" && characterIndex % 3 === 0 ? "ascii-background__flicker" : undefined} key={`${character}-${characterIndex}`}>
-          {character}
-        </span>
-      ))}
+      {line.split("").map((character, characterIndex) => character === "+" && characterIndex % 3 === 0
+        ? <span className="ascii-background__flicker" key={characterIndex}>{character}</span>
+        : character)}
     </span>
   ))
 }
