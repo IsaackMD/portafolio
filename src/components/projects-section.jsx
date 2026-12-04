@@ -5,6 +5,8 @@ import { SectionHeading } from "./section-heading"
 
 function ProjectVisual({ project }) {
   if (project.images?.length) {
+    const hasGallery = project.images.length > 1
+
     return (
       <div className="project-visual project-visual--screenshots">
         {project.images.map(({ src, alt, width, height }) => (

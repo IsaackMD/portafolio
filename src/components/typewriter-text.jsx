@@ -92,7 +92,7 @@ export function TypewriterText({
         {cursor && running ? <span className="typewriter__caret" /> : null}
         {!phrases && !reduced ? <span className="typewriter__space">{letters.slice(step.length).join("")}</span> : null}
       </span>
-      {phrases && ready && !reduced ? (
+      {/* {phrases && ready && !reduced ? (
         <button
           type="button"
           className="typewriter__control"
@@ -101,7 +101,7 @@ export function TypewriterText({
         >
           {paused || finished ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
         </button>
-      ) : null}
+      ) : null} */}
     </span>
   )
 }

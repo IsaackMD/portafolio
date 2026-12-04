@@ -1,53 +1,33 @@
-import { AsciiBackground } from "./loading/ascii-background"
+import { halloweenAsciiArt } from '../data/halloween-ascii'
+import { BackgroundSparks } from './background-sparks'
+import { AsciiFigure } from './loading/ascii-background'
 
-const ghostLines = [
-  "⠀⠀⠀⠀⠀⢀⣴⣿⣿⣿⣦⠀",
-  "⠀⠀⠀⠀⣰⣿⡟⢻⣿⡟⢻⣧",
-  "⠀⠀⠀⣰⣿⣿⣇⣸⣿⣇⣸⣿",
-  "⠀⠀⣴⣿⣿⣿⣿⠟⢻⣿⣿⣿",
-  "⣠⣾⣿⣿⣿⣿⣿⣤⣼⣿⣿⠇",
-  "⢿⡿⢿⣿⣿⣿⣿⣿⣿⣿⡿⠀",
-  "⠀⠀⠈⠿⠿⠋⠙⢿⣿⡿⠁⠀",
+const floatingFigures = [
+  { type: 'ghost', art: 0, left: '4%', top: '9%', size: '.84rem', duration: '19s', delay: '-3s', x1: '58px', y1: '34px', x2: '-22px', y2: '96px', x3: '76px', y3: '142px' },
+  { type: 'pumpkin', art: 1, left: '76%', top: '7%', size: '.32rem', duration: '23s', delay: '-14s', x1: '-74px', y1: '42px', x2: '28px', y2: '112px', x3: '-46px', y3: '158px' },
+  { type: 'ghost', art: 1, left: '42%', top: '18%', size: '.7rem', duration: '17s', delay: '-9s', x1: '92px', y1: '-24px', x2: '54px', y2: '76px', x3: '-38px', y3: '118px' },
+  { type: 'pumpkin', art: 0, left: '17%', top: '37%', size: '.31rem', duration: '21s', delay: '-6s', x1: '-42px', y1: '64px', x2: '72px', y2: '28px', x3: '36px', y3: '126px' },
+  { type: 'ghost', art: 0, left: '86%', top: '42%', size: '.8rem', duration: '25s', delay: '-18s', x1: '-88px', y1: '-36px', x2: '-36px', y2: '74px', x3: '-112px', y3: '132px' },
+  { type: 'pumpkin', art: 1, left: '54%', top: '52%', size: '.28rem', duration: '18s', delay: '-11s', x1: '66px', y1: '52px', x2: '-54px', y2: '88px', x3: '24px', y3: '146px' },
+  { type: 'ghost', art: 1, left: '8%', top: '68%', size: '.74rem', duration: '22s', delay: '-16s', x1: '84px', y1: '-44px', x2: '28px', y2: '62px', x3: '108px', y3: '104px' },
+  { type: 'pumpkin', art: 0, left: '69%', top: '76%', size: '.34rem', duration: '20s', delay: '-8s', x1: '-64px', y1: '-52px', x2: '42px', y2: '-92px', x3: '-32px', y3: '38px' },
 ]
 
-const ghosts = [
-  { id: "upper-left", size: "0.84rem", opacity: .34, duration: "19s", delay: "-3s", path: [[4, 9], [29, 28], [8, 62], [45, 34]] },
-  { id: "upper-right", size: "0.78rem", opacity: .28, duration: "31s", delay: "-8s", path: [[88, 12], [98, 45], [66, 63], [59, 20]] },
-  { id: "center", size: "0.68rem", opacity: .21, duration: "37s", delay: "-21s", path: [[47, 29], [68, 10], [81, 38], [39, 62]] },
-  { id: "lower-left", size: "0.74rem", opacity: .27, duration: "29s", delay: "-16s", path: [[13, 73], [3, 48], [30, 58], [51, 95]] },
-  { id: "lower-right", size: "0.88rem", opacity: .3, duration: "33s", delay: "-7s", path: [[89, 82], [67, 56], [95, 31], [97, 70]] },
-  { id: "bottom", size: "0.7rem", opacity: .22, duration: "41s", delay: "-26s", path: [[56, 91], [25, 97], [38, 52], [72, 76]] },
-]
-
-const ghostArtwork = ghostLines.map((line) => (
-  <span className="ascii-background__line" key={line}>
-    {Array.from(line, (character, column) => <span key={column}>{character}</span>)}
-  </span>
-))
-
-const ghostLayer = (
-  <div className="ambient-background__ghosts">
-    {ghosts.map(({ id, size, opacity, duration, delay, path }) => {
-      const style = {
-        "--haunt-size": size,
-        "--haunt-opacity": opacity,
-        "--haunt-duration": duration,
-        "--haunt-delay": delay,
-      }
-
-      path.forEach(([x, y], index) => {
-        style[`--haunt-x-${index}`] = `${x}cqw`
-        style[`--haunt-y-${index}`] = `${y}cqh`
-      })
-
-      return (
-        <pre className="ambient-background__figure ambient-background__figure--ghost" key={id} style={style}>
-          {ghostArtwork}
-        </pre>
-      )
-    })}
-  </div>
-)
+function getFigureStyle(figure) {
+  return {
+    left: figure.left,
+    top: figure.top,
+    fontSize: figure.size,
+    '--haunt-duration': figure.duration,
+    '--haunt-delay': figure.delay,
+    '--haunt-x-1': figure.x1,
+    '--haunt-y-1': figure.y1,
+    '--haunt-x-2': figure.x2,
+    '--haunt-y-2': figure.y2,
+    '--haunt-x-3': figure.x3,
+    '--haunt-y-3': figure.y3,
+  }
+}
 
 export function AnimatedBackground() {
   return (
@@ -55,8 +35,18 @@ export function AnimatedBackground() {
       <div className="ambient-background__glow ambient-background__glow--one" />
       <div className="ambient-background__glow ambient-background__glow--two" />
       <div className="ambient-background__texture" />
-      <AsciiBackground />
-      {ghostLayer}
+      <div className="ambient-background__figures">
+        <BackgroundSparks />
+        {floatingFigures.map((figure, index) => (
+          <pre
+            className={`ambient-background__figure ambient-background__figure--${figure.type}`}
+            style={getFigureStyle(figure)}
+            key={`${figure.type}-${index}`}
+          >
+            <AsciiFigure text={halloweenAsciiArt[figure.type][figure.art]} />
+          </pre>
+        ))}
+      </div>
     </div>
   )
 }

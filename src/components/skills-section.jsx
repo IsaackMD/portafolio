@@ -61,9 +61,6 @@ export function SkillsSection() {
           </div>
         ))}
       </div>
-      <button className="skills-motion-toggle outline-action" type="button" aria-controls="skills-streams" aria-pressed={paused} onClick={() => setPaused((current) => !current)}>
-        Ver stack sin animación
-      </button>
       <div id="skills-streams" className={`skills-streams${paused ? " skills-streams--paused" : ""}`}>
         {rows.map((row, rowIndex) => (
           <div className={`skills-stream skills-stream--${rowIndex % 2 === 0 ? "forward" : "reverse"}`} key={rowIndex}>

@@ -122,6 +122,9 @@ export const projects = [
     impact: "En producción · aproximadamente 20 usuarios internos",
     technologies: ["React", "Node.js", "Express", "PostgreSQL", "WebSockets", "FCM"],
     accent: "violet",
+    images: [
+      "/imgs/Gestion_Proyectos_Tareas/Gestion_proyectos_tareas.png",
+    ],
   },
   {
     kind: "Modernización de datos",
@@ -132,6 +135,9 @@ export const projects = [
     impact: "Decenas de miles de registros en el modelo resultante",
     technologies: ["Python", "PostgreSQL", "Sequelize", "React", "Express"],
     accent: "amber",
+    images: [
+      "/imgs/SIRIT/SIRIT.png",
+    ],
   },
   {
     kind: "Modernización de software",
@@ -173,6 +179,7 @@ export const professionalCertification = {
   exam: "CLF-C02",
   issuer: "Amazon Web Services",
   date: "Noviembre de 2026",
+  url: "https://www.credly.com/badges/cbbf3165-8c8c-494d-9efc-4088a20b0ec2/linked_in_profile"
 }
 
 export const education = {
