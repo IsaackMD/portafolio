@@ -102,8 +102,8 @@ export const projects = [
     demo: "https://fitadminpro.acabeck.com/login",
     accent: "cyan",
     images: [
-      { src: assetUrl("/imgs/fit-admin-pro/dashboard_fitadmin.png"), alt: "Dashboard de FitAdminPro", width: 1887, height: 927 },
-      { src: assetUrl("/imgs/fit-admin-pro/configuracion_fitadmin.png"), alt: "Configuración de FitAdminPro", width: 1676, height: 932 },
+      { src: assetUrl("/imgs/fit-admin-pro/dashboard_fitadmin.png"), alt: "Dashboard de FitAdminPro", width: 1887, height: 928 },
+      { src: assetUrl("/imgs/fit-admin-pro/configuracion_fitadmin.png"), alt: "Configuración de FitAdminPro", width: 1676, height: 928 },
     ],
   },
   {

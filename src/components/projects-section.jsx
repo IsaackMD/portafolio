@@ -8,10 +8,23 @@ function ProjectVisual({ project }) {
     const hasGallery = project.images.length > 1
 
     return (
-      <div className="project-visual project-visual--screenshots">
-        {project.images.map(({ src, alt, width, height }) => (
-          <img key={src} src={src} alt={alt} width={width} height={height} loading="lazy" />
-        ))}
+      <div className={`project-visual project-visual--screenshots ${hasGallery ? "project-visual--gallery" : "project-visual--single"}`}>
+        {project.images.map((image) => {
+          const item = typeof image === "string"
+            ? { src: image, alt: `Captura de ${project.title}` }
+            : image
+
+          return (
+            <img
+              key={item.src}
+              src={item.src}
+              alt={item.alt ?? `Captura de ${project.title}`}
+              width={item.width}
+              height={item.height}
+              loading="lazy"
+            />
+          )
+        })}
       </div>
     )
   }

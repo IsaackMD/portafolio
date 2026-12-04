@@ -15,12 +15,14 @@ const IMAGE_ICON_PATHS = {
   dotnet: "/icons/net_framework.webp",
   "ef-core": "/icons/net_framework.webp",
   node: "/icons/node.webp",
-  php: "/icons/php-symfony.svg",
+  php: "/icons/php.webp",
   sequelize: "/icons/sequelize.png",
   postgresql: "/icons/postgre.webp",
   "sql-server": "/icons/sqlserver.png",
   mongodb: "/icons/mongodb.svg",
   "docker-badge": "/icons/docker.svg",
+  doctrine: "/icons/doctrine.svg",
+  twig: "/icons/twig.svg",
 }
 
 /**
