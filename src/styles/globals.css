@@ -6,6 +6,7 @@
 @import "@fontsource/azeret-mono/latin-700.css";
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./stack-architecture.css";
 
 @theme {
   --color-background: #07090a;
@@ -431,31 +432,6 @@ section { scroll-margin-top: 94px; }
 .skills-heading .section-heading { display: grid; grid-template-columns: .7fr 1fr; max-width: none; align-items: end; margin-bottom: 1.4rem; }
 .skills-heading .section-heading h2 { max-width: 15ch; font-size: clamp(1.8rem, 3.6vw, 3rem); }
 .skills-heading .section-heading p { justify-self: end; max-width: 48ch; }
-.skills-context { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
-.skills-context > div { padding-top: .65rem; border-top: 1px solid var(--line-neutral); }
-.skills-context h3 { margin: 0; color: var(--paper); font: 600 .76rem/1.4 var(--mono); }
-.skills-context p { margin: .35rem 0 0; color: var(--ink-soft); font-size: .76rem; line-height: 1.5; }
-.skills-motion-toggle { margin-block: .85rem .5rem; }
-.skills-motion-toggle[aria-pressed="true"] { border-color: var(--orange); background: rgba(255,90,22,.09); }
-.skills-streams { display: grid; width: 100vw; margin-left: calc(50% - 50vw); gap: .7rem; overflow: hidden; padding-block: .35rem; mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent); }
-.skills-stream { overflow: hidden; }
-.skills-track { display: flex; width: max-content; will-change: transform; }
-.skills-track__set { display: flex; flex: none; gap: .65rem; padding-right: .65rem; }
-.skills-stream--forward .skills-track { animation: skills-forward 32s linear infinite; }
-.skills-stream--reverse .skills-track { animation: skills-reverse 36s linear infinite; }
-.skills-stream:nth-child(3) .skills-track { animation-duration: 30s; }
-.skills-streams:hover .skills-track, .skills-streams:focus-within .skills-track { animation-play-state: paused; }
-.skills-streams--paused { width: auto; margin-inline: 0; mask-image: none; }
-.skills-streams--paused .skills-track { animation: none; }
-.skills-streams--paused .skills-stream { overflow-x: auto; }
-.skills-streams--paused .skills-track__set[aria-hidden="true"] { display: none; }
-.skill-chip { min-width: max-content; min-height: 52px; display: flex; align-items: center; gap: .65rem; border: 1px solid var(--line-neutral); border-radius: 999px; background: rgba(13,17,18,.92); box-shadow: inset 0 1px rgba(255,255,255,.035), 0 8px 24px rgba(0,0,0,.18); padding: .65rem 1rem; transition: border-color .18s ease, transform .18s ease, background .18s ease; }
-.skill-chip:hover { border-color: rgba(255,90,22,.5); background: #121718; transform: translateY(-2px); }
-.skill-chip > img { width: 22px; height: 22px; object-fit: contain; }
-.skill-chip > span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: #171c1d; color: var(--orange); font: 600 .58rem/1 var(--mono); }
-.skill-chip strong { color: #d1ccc5; font: 600 .7rem/1 var(--mono); white-space: nowrap; }
-@keyframes skills-forward { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-@keyframes skills-reverse { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 .github-heading { display: flex; justify-content: space-between; gap: 2rem; align-items: end; margin-bottom: 1.5rem; }
 .github-heading .section-heading h2 { max-width: 19ch; font-size: clamp(1.8rem, 3.6vw, 3rem); }
@@ -673,7 +649,6 @@ section { scroll-margin-top: 94px; }
   .journey-item__dot { width: 30px; height: 30px; }
   .journey-item__dot svg { width: 14px; height: 14px; }
   .journey-item__dot::after { inset: -3px; }
-  .skill-chip { min-height: 46px; padding: .55rem .8rem; }
   .github-panel__header, .github-panel footer { align-items: flex-start; flex-direction: column; }
   .github-stats { flex-wrap: wrap; }
   .github-chart { justify-content: start; padding-inline: .8rem; }
@@ -701,11 +676,6 @@ section { scroll-margin-top: 94px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
   .reveal, .reveal--card, .reveal--horizontal-left, .reveal--horizontal-right, .reveal--scale { opacity: 1; transform: none; filter: none; clip-path: none; }
-  .skills-track { animation: none !important; transform: none !important; }
-  .skills-streams { width: auto; margin-inline: 0; mask-image: none; }
-  .skills-motion-toggle, .skills-track__set[aria-hidden="true"] { display: none; }
-  .skills-stream { overflow-x: auto; scrollbar-width: none; }
-  .skills-stream::-webkit-scrollbar { display: none; }
   .custom-cursor::after { animation: none; }
   .journey-spark { visibility: hidden; }
   .github-calendar__day:hover { transform: none; }

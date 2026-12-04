@@ -1,0 +1,1254 @@
+/* ==========================================================================
+   Stack Section — AWS-Inspired Software & Infrastructure Architecture Diagram
+   ========================================================================== */
+
+.stack-section {
+  padding-block: 2.8rem 4rem;
+}
+
+.arch-diagram {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    minmax(276px, 26.5%)
+    minmax(0, 1fr)
+    108px
+    minmax(226px, 22%);
+  row-gap: 1.75rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.arch-region {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.arch-region--header {
+  grid-column: 1 / 2;
+  grid-row: 1;
+  padding-right: 1.5rem;
+  padding-top: .15rem;
+}
+
+.arch-region--ingress {
+  grid-column: 2 / 3;
+  grid-row: 1;
+  display: grid;
+  row-gap: 1.75rem;
+}
+
+.arch-region--infra {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  margin-left: clamp(0px, 5vw, 76px);
+}
+
+.arch-region--ops-bridge {
+  grid-column: 3 / 4;
+  grid-row: 2;
+  align-self: center;
+  justify-self: center;
+  z-index: 2;
+  margin-top: 4.5rem;
+  padding-inline: .25rem;
+}
+
+.arch-region--ops {
+  grid-column: 4 / 5;
+  grid-row: 2;
+  align-self: start;
+}
+
+/* Staggered architectural power-on entrance (capped <= 320ms total delay) */
+.arch-step {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity .44s var(--ease-out-expo),
+    transform .52s var(--ease-out-expo);
+  transition-delay: calc(var(--arch-step, 0) * 45ms);
+}
+
+.arch-diagram--visible .arch-step {
+  opacity: 1;
+  transform: none;
+}
+
+/* Local CSS state transition for status pill (avoids document-wide ViewTransition snapshots) */
+@keyframes stack-status-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. Section Header (top-left) — Fixed-height status slot prevents CLS
+   -------------------------------------------------------------------------- */
+.stack-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.stack-header__title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--paper);
+  font: 600 clamp(1.75rem, 2.35vw, 2.28rem)/1.05 var(--mono);
+  letter-spacing: -.035em;
+}
+
+.stack-header__accent {
+  color: var(--orange);
+}
+
+.stack-header__description {
+  margin: 1.05rem 0 0;
+  max-width: 30ch;
+  color: var(--ink-soft);
+  font: 400 .78rem/1.55 var(--mono);
+}
+
+.stack-header__rule {
+  display: block;
+  width: 2.35rem;
+  height: 2px;
+  margin-top: .9rem;
+  border-radius: 2px;
+  background: var(--orange);
+  box-shadow: 0 0 10px rgba(255, 90, 22, .45);
+}
+
+/* Constant-height slot: guarantees zero vertical jump when toggling runtimes */
+.stack-header__status-slot {
+  display: flex;
+  align-items: center;
+  min-height: 2.35rem;
+  margin-top: .85rem;
+  max-width: 100%;
+}
+
+.stack-header__hint {
+  margin: 0;
+  color: #7e7871;
+  font: 400 .62rem/1.35 var(--mono);
+}
+
+.stack-header__status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .48rem;
+  padding: .34rem .58rem;
+  border: 1px solid rgba(255, 122, 53, .42);
+  border-radius: .44rem;
+  background: rgba(16, 20, 22, .9);
+  color: var(--paper);
+  font: 500 .62rem/1.25 var(--mono);
+  animation: stack-status-in .18s var(--ease-out-expo) both;
+}
+
+.stack-header__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 8px var(--orange);
+}
+
+.stack-header__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: .26rem;
+  padding: .18rem .42rem;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: .32rem;
+  background: rgba(255, 90, 22, .13);
+  color: var(--orange-light);
+  font: 600 .59rem/1 var(--mono);
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+
+.stack-header__reset:hover,
+.stack-header__reset:focus-visible {
+  border-color: var(--orange);
+  background: rgba(255, 90, 22, .24);
+  color: var(--paper);
+}
+
+.stack-header__reset svg {
+  width: .66rem;
+  height: .66rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. Architecture Boundaries & Layers
+   -------------------------------------------------------------------------- */
+.arch-boundary {
+  position: relative;
+  min-width: 0;
+  border-radius: .78rem;
+  transition: border-color .24s ease, background-color .24s ease;
+}
+
+/* Neutral dashed layer (Frontend, Edge, App Tier, Persistence) */
+.arch-boundary--layer {
+  padding: .95rem 1rem 1.08rem;
+  border: 1px dashed rgba(255, 255, 255, .21);
+  background: rgba(12, 16, 18, .66);
+}
+
+/* Main AWS EC2 · Linux boundary */
+.arch-boundary--ec2 {
+  padding: 1.05rem 1.2rem 1.25rem;
+  border: 1.5px dashed rgba(255, 108, 38, .62);
+  border-radius: .9rem;
+  background: rgba(9, 12, 14, .46);
+}
+
+.arch-boundary--ec2.arch-boundary--active {
+  border-color: rgba(255, 122, 53, .84);
+}
+
+/* Persistence subpanels (ORM / Query & Motores DB) */
+.arch-boundary--subpanel {
+  padding: .75rem .85rem .9rem;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: .62rem;
+  background: rgba(15, 20, 22, .72);
+}
+
+/* Lateral CI/CD & Ops boundary */
+.arch-boundary--ops {
+  padding: 1rem .95rem 1.05rem;
+  border: 1.5px dashed rgba(255, 108, 38, .55);
+  border-radius: .85rem;
+  background: rgba(11, 15, 17, .64);
+}
+
+.arch-boundary--ops.arch-boundary--active {
+  border-color: rgba(255, 138, 66, .85);
+}
+
+/* Boundary headers */
+.arch-boundary__title-row {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .58rem;
+  max-width: 100%;
+  margin-bottom: .85rem;
+  border-radius: .35rem;
+}
+
+.arch-boundary--subpanel > .arch-boundary__title-row {
+  margin-bottom: .68rem;
+}
+
+.arch-boundary__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--orange);
+  margin-top: .04rem;
+}
+
+.arch-boundary__svg {
+  width: 1.18rem;
+  height: 1.18rem;
+}
+
+.arch-boundary--ec2 > .arch-boundary__title-row .arch-boundary__svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.arch-boundary--ops > .arch-boundary__title-row .arch-boundary__svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.arch-boundary__headings {
+  min-width: 0;
+}
+
+.arch-boundary__title {
+  margin: 0;
+  color: var(--orange-light);
+  font: 600 .78rem/1.3 var(--mono);
+  letter-spacing: -.01em;
+}
+
+.arch-boundary--ec2 > .arch-boundary__title-row .arch-boundary__title {
+  color: var(--orange-light);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.arch-boundary--ops > .arch-boundary__title-row .arch-boundary__title {
+  color: var(--orange-light);
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+.arch-boundary--subpanel > .arch-boundary__title-row .arch-boundary__title {
+  color: #c5bfb7;
+  font: 500 .71rem/1.25 var(--mono);
+}
+
+.arch-boundary__sep {
+  color: rgba(255, 138, 66, .72);
+}
+
+.arch-boundary__secondary {
+  color: var(--orange-light);
+  font-weight: 600;
+}
+
+.arch-boundary__description {
+  margin: .22rem 0 0;
+  color: var(--ink-soft);
+  font: 400 .66rem/1.42 var(--mono);
+}
+
+.arch-boundary__body {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Layer-Specific Grids & Spacing Channels
+   -------------------------------------------------------------------------- */
+.arch-frontend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .7rem .65rem;
+  align-items: start;
+}
+
+.arch-ec2-stack {
+  display: grid;
+  row-gap: 1.85rem;
+}
+
+.arch-edge-box {
+  margin-left: clamp(0px, 2.2vw, 28px);
+}
+
+.arch-edge-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+/* Extra top channel inside Application Tier reserves room for the 1-to-3 SVG branch bus */
+.arch-runtime-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  padding-top: 1.45rem;
+}
+
+.arch-persistence-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr);
+  gap: .85rem;
+  align-items: stretch;
+}
+
+.arch-orm-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .48rem;
+  align-items: start;
+}
+
+.arch-db-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   4. Individual Technology Nodes — Hitbox stays stationary, inner tile lifts
+   -------------------------------------------------------------------------- */
+.arch-tech-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .44rem;
+  min-width: 0;
+  border-radius: .55rem;
+  padding: .15rem .05rem;
+  text-align: center;
+  cursor: default;
+  transition: opacity .24s ease;
+}
+
+.arch-tech-node__surface {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: .68rem;
+  background: #14191c;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .26);
+  transition:
+    border-color .18s ease,
+    background-color .18s ease,
+    box-shadow .18s ease,
+    transform .2s var(--ease-out-expo);
+}
+
+.arch-tech-node__surface img,
+.arch-tech-node__surface svg {
+  width: 33px;
+  height: 33px;
+  object-fit: contain;
+  transition: transform .2s var(--ease-out-expo), filter .18s ease;
+}
+
+.arch-tech-node__label {
+  color: var(--paper);
+  font: 500 .63rem/1.25 var(--mono);
+  letter-spacing: -.015em;
+  max-width: 100%;
+  word-break: normal;
+  overflow-wrap: normal;
+  transition: color .18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-tech-node:hover .arch-tech-node__surface {
+    border-color: var(--orange);
+    background: #191f23;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .36), 0 0 14px rgba(255, 90, 22, .2);
+    transform: translateY(-2px);
+  }
+
+  .arch-tech-node:hover .arch-tech-node__surface img,
+  .arch-tech-node:hover .arch-tech-node__surface svg {
+    transform: scale(1.05);
+  }
+
+  .arch-tech-node:hover .arch-tech-node__label {
+    color: #ffffff;
+  }
+}
+
+.arch-tech-node:focus-visible {
+  outline: none;
+}
+
+.arch-tech-node:focus-visible .arch-tech-node__surface {
+  border-color: var(--orange);
+  background: #191f23;
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .36), 0 0 14px rgba(255, 90, 22, .22);
+}
+
+.arch-tech-node--highlighted .arch-tech-node__surface {
+  border-color: rgba(255, 122, 53, .76);
+  background: rgba(255, 90, 22, .085);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3), 0 0 12px rgba(255, 90, 22, .16);
+}
+
+.arch-tech-node--dimmed {
+  opacity: .42;
+}
+
+.arch-tech-node--dimmed:hover,
+.arch-tech-node--dimmed:focus-visible {
+  opacity: .94;
+}
+
+/* --------------------------------------------------------------------------
+   5. Edge / Reverse Proxy Cards — Stationary outer hitbox prevents edge buzz
+   -------------------------------------------------------------------------- */
+.arch-edge-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: clamp(128px, 14vw, 156px);
+  min-height: 78px;
+  padding: .68rem .85rem;
+  border: 1px solid rgba(255, 255, 255, .11);
+  border-radius: .62rem;
+  background: #14191c;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+  text-align: center;
+  cursor: default;
+  transition:
+    border-color .18s ease,
+    background-color .18s ease,
+    box-shadow .18s ease,
+    opacity .24s ease;
+}
+
+.arch-edge-node__icon {
+  display: grid;
+  place-items: center;
+  transition: transform .2s var(--ease-out-expo);
+}
+
+.arch-edge-node__icon img,
+.arch-edge-node__icon svg {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.arch-edge-node__label {
+  color: var(--paper);
+  font: 600 .69rem/1.2 var(--mono);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-edge-node:hover {
+    border-color: var(--orange);
+    background: #191f23;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .38), 0 0 14px rgba(255, 90, 22, .18);
+  }
+
+  .arch-edge-node:hover .arch-edge-node__icon {
+    transform: translateY(-1.5px) scale(1.04);
+  }
+}
+
+.arch-edge-node:focus-visible {
+  border-color: var(--orange);
+  background: #191f23;
+}
+
+.arch-edge-node.arch-tech-node--highlighted {
+  border-color: rgba(255, 122, 53, .76);
+  background: rgba(255, 90, 22, .08);
+}
+
+.arch-edge-node.arch-tech-node--dimmed {
+  opacity: .42;
+}
+
+/* --------------------------------------------------------------------------
+   6. Security Transit Flow Pill
+   -------------------------------------------------------------------------- */
+.arch-security-wrap {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.arch-security-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  max-width: 100%;
+  padding: .48rem .95rem;
+  border: 1px solid rgba(255, 122, 53, .55);
+  border-radius: .48rem;
+  background: rgba(18, 14, 12, .9);
+  box-shadow: 0 4px 16px rgba(255, 90, 22, .11);
+  color: var(--orange-light);
+  font: 600 .64rem/1.35 var(--mono);
+  text-align: center;
+  cursor: default;
+  transition:
+    border-color .18s ease,
+    box-shadow .18s ease,
+    background-color .18s ease;
+}
+
+.arch-security-pill__icon {
+  flex: 0 0 auto;
+  width: .92rem;
+  height: .92rem;
+  color: var(--orange);
+}
+
+.arch-security-pill__text {
+  overflow-wrap: anywhere;
+}
+
+.arch-security-pill:hover,
+.arch-security-pill:focus-visible,
+.arch-security-pill--active {
+  border-color: var(--orange);
+  background: rgba(30, 19, 14, .95);
+  box-shadow: 0 6px 20px rgba(255, 90, 22, .22);
+}
+
+/* --------------------------------------------------------------------------
+   7. Backend Runtime Ecosystem Cards (.NET, Node.js, PHP)
+      Stationary outer button prevents hover oscillation; shared VT ring morphs!
+   -------------------------------------------------------------------------- */
+.arch-runtime-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .82rem;
+  width: 100%;
+  min-height: 86px;
+  min-width: 0;
+  padding: .85rem 1.85rem .85rem .88rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: .66rem;
+  background: #14191c;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .26);
+  color: var(--paper);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color .18s ease,
+    background-color .18s ease,
+    box-shadow .18s ease,
+    opacity .24s ease;
+}
+
+/* Smooth CSS selection frame (zero document-wide ViewTransition overhead) */
+.arch-runtime-node__selection-ring {
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid var(--orange);
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(255, 90, 22, .12), transparent 68%);
+  box-shadow: 0 0 18px rgba(255, 90, 22, .22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s var(--ease-out-expo);
+}
+
+.arch-runtime-node__selection-ring--visible {
+  opacity: 1;
+}
+
+.arch-runtime-node__docker {
+  position: absolute;
+  top: .48rem;
+  right: .55rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  opacity: .9;
+}
+
+.arch-runtime-node__docker img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.arch-runtime-node__logo {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transition: transform .2s var(--ease-out-expo);
+}
+
+.arch-runtime-node__logo img,
+.arch-runtime-node__logo svg {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.arch-runtime-node__stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: .12rem;
+  min-width: 0;
+}
+
+.arch-runtime-node__line {
+  color: var(--paper);
+  font: 600 .68rem/1.3 var(--mono);
+  word-break: normal;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-runtime-node:hover {
+    border-color: rgba(255, 122, 53, .78);
+    background: #191f23;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .36), 0 0 15px rgba(255, 90, 22, .16);
+  }
+
+  .arch-runtime-node:hover .arch-runtime-node__logo {
+    transform: translateY(-1.5px) scale(1.04);
+  }
+}
+
+.arch-runtime-node:focus-visible {
+  border-color: var(--orange);
+  background: #191f23;
+}
+
+.arch-runtime-node--active {
+  border-color: transparent;
+  background: #171c20;
+}
+
+.arch-runtime-node--dimmed {
+  opacity: .42;
+}
+
+.arch-runtime-node--dimmed:hover,
+.arch-runtime-node--dimmed:focus-visible {
+  opacity: .94;
+}
+
+/* --------------------------------------------------------------------------
+   8. CI/CD & Ops Panel and Connector Badge
+   -------------------------------------------------------------------------- */
+.arch-ops-list {
+  display: grid;
+  gap: .62rem;
+}
+
+.arch-ops-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .72rem;
+  min-width: 0;
+  padding: .68rem .76rem;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: .58rem;
+  background: #14191c;
+  cursor: default;
+  transition:
+    border-color .18s ease,
+    background-color .18s ease,
+    box-shadow .18s ease,
+    opacity .24s ease;
+}
+
+.arch-ops-node__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  transition: transform .2s var(--ease-out-expo);
+}
+
+.arch-ops-node__icon svg,
+.arch-ops-node__icon img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.arch-ops-node__copy {
+  display: grid;
+  gap: .15rem;
+  min-width: 0;
+}
+
+.arch-ops-node__title {
+  color: var(--paper);
+  font: 600 .71rem/1.25 var(--mono);
+}
+
+.arch-ops-node__subtitle {
+  color: var(--ink-soft);
+  font: 400 .61rem/1.25 var(--mono);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-ops-node:hover {
+    border-color: var(--orange);
+    background: #191f23;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .34), 0 0 12px rgba(255, 90, 22, .16);
+  }
+
+  .arch-ops-node:hover .arch-ops-node__icon {
+    transform: translateY(-1px) scale(1.04);
+  }
+}
+
+.arch-ops-node:focus-visible {
+  border-color: var(--orange);
+  background: #191f23;
+}
+
+.arch-ops-node--highlighted {
+  border-color: rgba(255, 122, 53, .76);
+  background: rgba(255, 90, 22, .08);
+}
+
+.arch-ops-node--dimmed {
+  opacity: .42;
+}
+
+.arch-ops-node--dimmed:hover,
+.arch-ops-node--dimmed:focus-visible {
+  opacity: .95;
+}
+
+.arch-ops-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: .3rem .42rem;
+  border: 1px solid rgba(255, 122, 53, .55);
+  border-radius: .36rem;
+  background: #0c1012;
+  color: var(--orange-light);
+  font: 600 .5rem/1.28 var(--mono);
+  letter-spacing: -.01em;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+  transition: border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.arch-ops-badge--active {
+  border-color: var(--orange);
+  color: #ffb07b;
+  box-shadow: 0 4px 14px rgba(255, 90, 22, .25);
+}
+
+/* --------------------------------------------------------------------------
+   9. SVG Connector System & Flow Animations
+   -------------------------------------------------------------------------- */
+.arch-connectors-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity .5s var(--ease-out-expo) 120ms;
+}
+
+.arch-diagram--visible .arch-connectors-svg {
+  opacity: 1;
+}
+
+.arch-conn__base,
+.arch-conn__head {
+  stroke: rgba(228, 223, 216, .66);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .24s ease, opacity .24s ease;
+}
+
+.arch-conn--dimmed .arch-conn__base,
+.arch-conn--dimmed .arch-conn__head {
+  stroke: rgba(226, 221, 214, .22);
+}
+
+.arch-conn--active .arch-conn__base,
+.arch-conn--active .arch-conn__head {
+  stroke: var(--orange-light);
+  stroke-width: 1.75;
+}
+
+.arch-conn__pulse {
+  stroke: #ffb380;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 15;
+  animation: arch-flow-dash 1.15s linear infinite;
+}
+
+.arch-conn__ops-line {
+  stroke: rgba(255, 118, 48, .82);
+  stroke-width: 1.55;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .22s ease;
+}
+
+.arch-conn__ops-head {
+  stroke: rgba(255, 118, 48, .92);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-conn--ops-bright .arch-conn__ops-line,
+.arch-conn--ops-bright .arch-conn__ops-head {
+  stroke: var(--orange-light);
+}
+
+.arch-conn__ops-pulse {
+  stroke: #ffc299;
+  stroke-width: 2;
+  stroke-dasharray: 4 14;
+  stroke-linecap: round;
+  animation: arch-flow-dash 1.25s linear infinite;
+}
+
+@keyframes arch-flow-dash {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. GPU-Positioned Gliding Architecture Tooltip
+   -------------------------------------------------------------------------- */
+.arch-floating-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-tooltip);
+  width: max-content;
+  max-width: min(300px, calc(100vw - 1.5rem));
+  padding: .62rem .76rem;
+  border: 1px solid rgba(255, 122, 53, .42);
+  border-radius: .46rem;
+  background: rgba(15, 20, 22, .97);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .54);
+  color: var(--paper);
+  text-align: left;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: tooltip-enter .14s var(--ease-out-expo) both;
+}
+
+.arch-floating-tooltip[data-glide="true"] {
+  transition:
+    transform .18s var(--ease-out-expo),
+    opacity .14s ease;
+}
+
+.arch-floating-tooltip[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.stack-tooltip {
+  display: grid;
+  gap: .34rem;
+}
+
+.stack-tooltip__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+
+.stack-tooltip__title {
+  color: var(--paper);
+  font: 600 .72rem/1.25 var(--mono);
+}
+
+.stack-tooltip__badge {
+  padding: .14rem .38rem;
+  border: 1px solid rgba(255, 122, 53, .32);
+  border-radius: .28rem;
+  background: rgba(255, 90, 22, .1);
+  color: var(--orange-light);
+  font: 500 .56rem/1.2 var(--mono);
+}
+
+.stack-tooltip__purpose {
+  color: #d6d1ca;
+  font: 400 .69rem/1.42 "Manrope", system-ui, sans-serif;
+}
+
+.stack-tooltip__evidence {
+  padding-top: .28rem;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  color: var(--ink-soft);
+  font: 400 .64rem/1.38 "Manrope", system-ui, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive Breakpoints (Laptop -> Tablet -> Mobile)
+   -------------------------------------------------------------------------- */
+
+/* Laptop (1000px - 1220px): place header above so Frontend + lateral CI/CD & Ops breathe cleanly */
+@media (max-width: 1220px) {
+  .arch-diagram {
+    grid-template-columns:
+      minmax(0, 1fr)
+      104px
+      minmax(212px, 24%);
+    row-gap: 1.55rem;
+  }
+
+  .arch-region--header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-right: 0;
+  }
+
+  .stack-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 2.2rem;
+    row-gap: .4rem;
+    align-items: end;
+    width: 100%;
+  }
+
+  .stack-header__title {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    font-size: clamp(1.8rem, 2.8vw, 2.2rem);
+  }
+
+  .stack-header__description {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+    max-width: 48ch;
+  }
+
+  .stack-header__rule {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: .15rem;
+  }
+
+  .stack-header__status-slot {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: .25rem;
+  }
+
+  .arch-region--ingress {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+
+  .arch-region--infra {
+    grid-column: 1 / 2;
+    grid-row: 3;
+    margin-left: 0;
+  }
+
+  .arch-edge-box {
+    margin-left: 0;
+  }
+
+  .arch-region--ops-bridge {
+    grid-column: 2 / 3;
+    grid-row: 3;
+    margin-top: 4rem;
+  }
+
+  .arch-region--ops {
+    grid-column: 3 / 4;
+    grid-row: 3;
+  }
+
+  .arch-persistence-grid .arch-tech-node__surface {
+    width: 54px;
+    height: 54px;
+  }
+
+  .arch-persistence-grid .arch-tech-node__surface img,
+  .arch-persistence-grid .arch-tech-node__surface svg {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+/* Tablet (768px - 999px): Header above diagram, full-width EC2, CI/CD & Ops connected below */
+@media (max-width: 999px) {
+  .arch-diagram {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.65rem;
+  }
+
+  .arch-region--header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .stack-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stack-header__title {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: .45rem;
+  }
+
+  .stack-header__description {
+    max-width: 56ch;
+    margin-top: .75rem;
+  }
+
+  .stack-header__rule {
+    margin-top: .85rem;
+  }
+
+  .stack-header__status-slot {
+    margin-top: .65rem;
+  }
+
+  .arch-region--ingress {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .arch-region--infra {
+    grid-column: 1;
+    grid-row: 3;
+    margin-left: 0;
+  }
+
+  .arch-region--ops-bridge {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 0;
+    padding-block: .35rem;
+  }
+
+  .arch-ops-badge {
+    flex-direction: row;
+    gap: .3rem;
+  }
+
+  .arch-region--ops {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  .arch-ops-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile (< 768px): Vertical architectural flow with left-rail runtime distributor */
+@media (max-width: 767px) {
+  .stack-section {
+    padding-block: 2.2rem 3.2rem;
+  }
+
+  .stack-header__title {
+    flex-direction: column;
+    font-size: clamp(1.85rem, 8.2vw, 2.35rem);
+  }
+
+  .arch-boundary--ec2 {
+    padding: .9rem .8rem 1rem;
+  }
+
+  .arch-boundary--layer {
+    padding: .85rem .8rem .95rem;
+  }
+
+  .arch-frontend-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .7rem .55rem;
+  }
+
+  .arch-edge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+  }
+
+  .arch-edge-node {
+    width: 100%;
+    padding: .65rem .5rem;
+  }
+
+  /* Left rail space for 1-to-3 stacked runtime arrows */
+  .arch-runtime-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: .25rem;
+    padding-left: 1.15rem;
+    gap: .6rem;
+  }
+
+  .arch-persistence-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .arch-orm-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .6rem;
+  }
+
+  .arch-db-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+  }
+
+  .arch-ops-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .arch-tech-node__surface {
+    width: 54px;
+    height: 54px;
+  }
+
+  .arch-security-pill {
+    padding: .45rem .68rem;
+    font-size: .6rem;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .arch-step,
+  .arch-connectors-svg {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .arch-conn__pulse,
+  .arch-conn__ops-pulse {
+    animation: none;
+    display: none;
+  }
+
+  .arch-floating-tooltip,
+  .arch-floating-tooltip[data-glide="true"] {
+    animation: none;
+    transition: none;
+  }
+
+  .arch-tech-node:hover .arch-tech-node__surface,
+  .arch-tech-node:hover .arch-tech-node__surface img,
+  .arch-tech-node:hover .arch-tech-node__surface svg,
+  .arch-edge-node:hover .arch-edge-node__icon,
+  .arch-runtime-node:hover .arch-runtime-node__logo,
+  .arch-ops-node:hover .arch-ops-node__icon {
+    transform: none;
+  }
+}
