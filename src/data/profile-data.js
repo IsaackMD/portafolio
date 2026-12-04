@@ -1,3 +1,5 @@
+import { assetUrl } from "../lib/asset-url"
+
 export const profile = {
   name: "Kevin Isaac Sánchez Benítez",
   shortName: "Kevin Sánchez",
@@ -8,7 +10,7 @@ export const profile = {
   github: "https://github.com/IsaackMD",
   linkedin: "https://linkedin.com/in/kisb03",
   website: "https://acabeck.com",
-  cv: "/cv/CV_Kevin_Sanchez_FullStack_NET_React.pdf",
+  cv: assetUrl("/cv/CV_Kevin_Sanchez_FullStack_NET_React.pdf"),
 }
 
 export const navigationItems = [
@@ -100,8 +102,8 @@ export const projects = [
     demo: "https://fitadminpro.acabeck.com/login",
     accent: "cyan",
     images: [
-      { src: "/imgs/fit-admin-pro/dashboard_fitadmin.png", alt: "Dashboard de FitAdminPro", width: 1887, height: 927 },
-      { src: "/imgs/fit-admin-pro/configuracion_fitadmin.png", alt: "Configuración de FitAdminPro", width: 1676, height: 932 },
+      { src: assetUrl("/imgs/fit-admin-pro/dashboard_fitadmin.png"), alt: "Dashboard de FitAdminPro", width: 1887, height: 927 },
+      { src: assetUrl("/imgs/fit-admin-pro/configuracion_fitadmin.png"), alt: "Configuración de FitAdminPro", width: 1676, height: 932 },
     ],
   },
   {
@@ -123,7 +125,7 @@ export const projects = [
     technologies: ["React", "Node.js", "Express", "PostgreSQL", "WebSockets", "FCM"],
     accent: "violet",
     images: [
-      "/imgs/Gestion_Proyectos_Tareas/Gestion_proyectos_tareas.png",
+      assetUrl("/imgs/Gestion_Proyectos_Tareas/Gestion_proyectos_tareas.png"),
     ],
   },
   {
@@ -136,7 +138,7 @@ export const projects = [
     technologies: ["Python", "PostgreSQL", "Sequelize", "React", "Express"],
     accent: "amber",
     images: [
-      "/imgs/SIRIT/SIRIT.png",
+      assetUrl("/imgs/SIRIT/SIRIT.png"),
     ],
   },
   {
@@ -194,7 +196,7 @@ export const credentials = [
     title: "AWS Cloud Practitioner Essentials",
     issuer: "AWS Training & Certification",
     year: "2026",
-    url: "/imgs/Certificado/AWS_Cloud_Practitioner.pdf",
+    url: assetUrl("/imgs/Certificado/AWS_Cloud_Practitioner.pdf"),
   },
   {
     title: "AWS Cloud Quest: Cloud Practitioner",

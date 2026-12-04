@@ -1,5 +1,6 @@
 import { Download, Github, Linkedin, Mail, MapPin } from "lucide-react"
 import { profile } from "../data/profile-data"
+import { assetUrl } from "../lib/asset-url"
 import { TypewriterText } from "./typewriter-text"
 import { Button } from "./ui/button"
 
@@ -9,7 +10,7 @@ export function HomeSection({ ready }) {
   return (
     <section id="hero" className="hero-section section-shell">
       <div className="hero-stage">
-        <img className="hero-stage__image" src="/imgs/dev-workspace-night.png" alt="" width="1920" height="768" fetchPriority="high" />
+        <img className="hero-stage__image" src={assetUrl("/imgs/dev-workspace-night.png")} alt="" width="1920" height="768" fetchPriority="high" />
         <div className="hero-stage__shade" />
         <div className="hero-stage__signature" aria-hidden="true">
           <span>Build.</span><span>Ship.</span><span>Improve.</span>
@@ -17,7 +18,7 @@ export function HomeSection({ ready }) {
 
         <div className="hero-profile">
           <div className="portrait-ring">
-            <img src="/yo.jpg" alt="Kevin Sánchez" width="320" height="320" fetchPriority="high" />
+            <img src={assetUrl("/yo.jpg")} alt="Kevin Sánchez" width="320" height="320" fetchPriority="high" />
             <span className="portrait-ring__status" />
           </div>
           <div className="hero-profile__copy">

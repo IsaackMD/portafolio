@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { skillGroups } from "../data/profile-data"
+import { assetUrl } from "../lib/asset-url"
 import { ScrollReveal } from "./scroll-reveal"
 import { SectionHeading } from "./section-heading"
 
@@ -34,7 +35,7 @@ const iconMap = {
 function TechnologyChip({ item }) {
   return (
     <div className="skill-chip">
-      {iconMap[item.skill] ? <img src={iconMap[item.skill]} alt="" width="22" height="22" loading="lazy" /> : null}
+      {iconMap[item.skill] ? <img src={assetUrl(iconMap[item.skill])} alt="" width="22" height="22" loading="lazy" /> : null}
       <strong>{item.skill}</strong>
     </div>
   )
