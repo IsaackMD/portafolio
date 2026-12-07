@@ -6,8 +6,17 @@ const cursorModes = ["dot", "ring", "system"]
 
 export function CustomCursor() {
   const cursorRef = useRef(null)
-  const [mode, setMode] = useState(() => localStorage.getItem("portfolio-cursor-v2") || "ring")
+  const [mode, setMode] = useState("ring")
   const [hasFinePointer, setHasFinePointer] = useState(false)
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("portfolio-cursor-v2")
+      if (saved && cursorModes.includes(saved)) setMode(saved)
+    } catch {
+      // Ignore storage access errors.
+    }
+  }, [])
 
   useEffect(() => {
     const media = window.matchMedia("(pointer: fine)")
@@ -21,7 +30,6 @@ export function CustomCursor() {
     const root = document.documentElement
     const customEnabled = hasFinePointer && mode !== "system"
     root.classList.toggle("has-custom-cursor", customEnabled)
-    localStorage.setItem("portfolio-cursor-v2", mode)
 
     if (!customEnabled) return undefined
 
@@ -61,7 +69,13 @@ export function CustomCursor() {
 
   const cycleMode = () => {
     const currentIndex = cursorModes.indexOf(mode)
-    setMode(cursorModes[(currentIndex + 1) % cursorModes.length])
+    const next = cursorModes[(currentIndex + 1) % cursorModes.length]
+    setMode(next)
+    try {
+      localStorage.setItem("portfolio-cursor-v2", next)
+    } catch {
+      // Ignore storage access errors.
+    }
   }
 
   const nextMode = cursorModes[(cursorModes.indexOf(mode) + 1) % cursorModes.length]
@@ -73,7 +87,7 @@ export function CustomCursor() {
       {hasFinePointer ? (
         <Tooltip content={`Cambiar a ${labels[nextMode]}`}>
           <button className="cursor-toggle" type="button" onClick={cycleMode} aria-label={`Cambiar a ${labels[nextMode]}`}>
-            {mode === "dot" ? <Sparkles /> : mode === "ring" ? <Circle /> : <MousePointer2 />}
+            {mode === "dot" ? <Sparkles aria-hidden="true" /> : mode === "ring" ? <Circle aria-hidden="true" /> : <MousePointer2 aria-hidden="true" />}
             <span>{mode === "dot" ? "Punto" : mode === "ring" ? "Aro" : "Normal"}</span>
           </button>
         </Tooltip>

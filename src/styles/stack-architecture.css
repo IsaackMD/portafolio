@@ -62,7 +62,7 @@
 }
 
 /* Staggered architectural power-on entrance (capped <= 320ms total delay) */
-.arch-step {
+html.js .arch-step {
   opacity: 0;
   transform: translateY(12px);
   transition:
@@ -71,7 +71,7 @@
   transition-delay: calc(var(--arch-step, 0) * 45ms);
 }
 
-.arch-diagram--visible .arch-step {
+html.js .arch-diagram--visible .arch-step {
   opacity: 1;
   transform: none;
 }
@@ -139,7 +139,7 @@
 
 .stack-header__hint {
   margin: 0;
-  color: #7e7871;
+  color: #98928a;
   font: 400 .62rem/1.35 var(--mono);
 }
 
@@ -168,7 +168,10 @@
 .stack-header__reset {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: .26rem;
+  min-width: 28px;
+  min-height: 28px;
   padding: .18rem .42rem;
   border: 1px solid rgba(255, 255, 255, .14);
   border-radius: .32rem;
@@ -839,11 +842,14 @@
   z-index: 0;
   pointer-events: none;
   overflow: visible;
-  opacity: 0;
   transition: opacity .5s var(--ease-out-expo) 120ms;
 }
 
-.arch-diagram--visible .arch-connectors-svg {
+html.js .arch-connectors-svg {
+  opacity: 0;
+}
+
+html.js .arch-diagram--visible .arch-connectors-svg {
   opacity: 1;
 }
 
@@ -1224,8 +1230,8 @@
 
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .arch-step,
-  .arch-connectors-svg {
+  html.js .arch-step,
+  html.js .arch-connectors-svg {
     opacity: 1;
     transform: none;
     transition: none;

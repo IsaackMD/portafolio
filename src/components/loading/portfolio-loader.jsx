@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
+import { AsciiBackground } from "./ascii-background"
 import { DatabaseLoader } from "./database-loader"
 import { LoadingMessages } from "./loading-messages"
 
-const duration = 2800
+const duration = 1550
 const reducedMotionDuration = 700
 
 export function PortfolioLoader({ onComplete }) {
@@ -29,7 +30,7 @@ export function PortfolioLoader({ onComplete }) {
     finishTimeout = window.setTimeout(() => {
       setProgress(100)
       setMessageIndex(4)
-      finishDelay = window.setTimeout(onComplete, prefersReducedMotion ? 80 : 300)
+      finishDelay = window.setTimeout(onComplete, prefersReducedMotion ? 80 : 180)
     }, totalDuration)
 
     return () => {
@@ -41,6 +42,7 @@ export function PortfolioLoader({ onComplete }) {
 
   return (
     <div className="portfolio-loader" aria-label="Inicializando portfolio">
+      <AsciiBackground />
       <div className="portfolio-loader__content">
         <DatabaseLoader progress={Math.round(progress)} />
         <LoadingMessages index={messageIndex} />

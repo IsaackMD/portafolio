@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { halloweenAsciiArt } from '../data/halloween-ascii'
 import { BackgroundSparks } from './background-sparks'
 import { AsciiFigure } from './loading/ascii-background'
@@ -30,23 +31,31 @@ function getFigureStyle(figure) {
 }
 
 export function AnimatedBackground() {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
   return (
     <div className="ambient-background" aria-hidden="true">
       <div className="ambient-background__glow ambient-background__glow--one" />
       <div className="ambient-background__glow ambient-background__glow--two" />
       <div className="ambient-background__texture" />
-      <div className="ambient-background__figures">
-        <BackgroundSparks />
-        {floatingFigures.map((figure, index) => (
-          <pre
-            className={`ambient-background__figure ambient-background__figure--${figure.type}`}
-            style={getFigureStyle(figure)}
-            key={`${figure.type}-${index}`}
-          >
-            <AsciiFigure text={halloweenAsciiArt[figure.type][figure.art]} />
-          </pre>
-        ))}
-      </div>
+      {mounted ? (
+        <div className="ambient-background__figures">
+          <BackgroundSparks />
+          {floatingFigures.map((figure, index) => (
+            <pre
+              className={`ambient-background__figure ambient-background__figure--${figure.type}`}
+              style={getFigureStyle(figure)}
+              key={`${figure.type}-${index}`}
+            >
+              <AsciiFigure text={halloweenAsciiArt[figure.type][figure.art]} />
+            </pre>
+          ))}
+        </div>
+      ) : null}
     </div>
   )
 }

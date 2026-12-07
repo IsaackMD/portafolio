@@ -84,8 +84,14 @@ function ExperienceItem({experience, index, active}) {
   );
 }
 
-function ExperienceMetrics() {
-  const {duration, roles, technologies} = getExperienceMetrics(experiences);
+function ExperienceMetrics({buildDate}) {
+  const [referenceDate, setReferenceDate] = useState(() => (buildDate ? new Date(buildDate) : new Date()));
+
+  useEffect(() => {
+    setReferenceDate(new Date());
+  }, []);
+
+  const {duration, roles, technologies} = getExperienceMetrics(experiences, referenceDate);
   const metrics = [
     {
       icon: <CalendarDays aria-hidden="true" />,
@@ -113,7 +119,7 @@ function ExperienceMetrics() {
   );
 }
 
-export function ExperienceSection() {
+export function ExperienceSection({buildDate}) {
   const journeyRef = useRef(null);
   const timelineRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -191,12 +197,38 @@ export function ExperienceSection() {
     updateProgress();
     const resizeObserver = new ResizeObserver(requestUpdate);
     items.forEach((item) => resizeObserver.observe(item));
-    window.addEventListener("scroll", requestUpdate, {passive: true});
     window.addEventListener("resize", requestUpdate);
+
+    let isListening = false;
+    let visibilityObserver;
+    if ("IntersectionObserver" in window && journeyRef.current) {
+      visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            if (!isListening) {
+              isListening = true;
+              window.addEventListener("scroll", requestUpdate, {passive: true});
+            }
+            requestUpdate();
+          } else if (isListening) {
+            isListening = false;
+            window.removeEventListener("scroll", requestUpdate);
+            requestUpdate();
+          }
+        },
+        {rootMargin: "200px"},
+      );
+      visibilityObserver.observe(journeyRef.current);
+    } else {
+      isListening = true;
+      window.addEventListener("scroll", requestUpdate, {passive: true});
+    }
+
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      visibilityObserver?.disconnect();
       resizeObserver.disconnect();
-      window.removeEventListener("scroll", requestUpdate);
+      if (isListening) window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
     };
   }, []);
@@ -215,7 +247,7 @@ export function ExperienceSection() {
               description="Una trayectoria construida con sistemas reales, aprendizaje continuo y responsabilidad de principio a fin."
             />
           </div>
-          <ExperienceMetrics />
+          <ExperienceMetrics buildDate={buildDate} />
         </header>
       </ScrollReveal>
 
@@ -223,7 +255,7 @@ export function ExperienceSection() {
         <ScrollReveal variant="vertical">
           <article className="console-card journey-column journey-column--experience">
             <header>
-              <BriefcaseBusiness />
+              <BriefcaseBusiness aria-hidden="true" />
               <h3>Experiencia</h3>
             </header>
             <div
@@ -253,7 +285,7 @@ export function ExperienceSection() {
             className={`console-card journey-column journey-column--learning${activeIndex === experiences.length ? " journey-column--active" : ""}`}
             data-journey-stop="education">
             <header>
-              <GraduationCap />
+              <GraduationCap aria-hidden="true" />
               <h3>Educación</h3>
             </header>
             <div className="education-block">
@@ -272,14 +304,14 @@ export function ExperienceSection() {
             className={`console-card journey-column journey-column--learning${activeIndex === experiences.length + 1 ? " journey-column--active" : ""}`}
             data-journey-stop="training">
             <header>
-              <Award />
+              <Award aria-hidden="true" />
               <h3>Formación continua</h3>
             </header>
             <a
               className="professional-credential"
               href={professionalCertification.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label={`Ver certificado: ${professionalCertification.title}`}>
               <span className="professional-credential__copy">
                 <span className="professional-credential__label">
@@ -303,7 +335,7 @@ export function ExperienceSection() {
                   key={credential.title}
                   href={credential.url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={`Ver certificado: ${credential.title}`}>
                   <span className="credential-copy">
                     <strong>{credential.title}</strong>

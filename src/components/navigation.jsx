@@ -57,11 +57,11 @@ export function Navigation() {
         </div>
 
         <Button asChild size="sm" className="site-nav__cv">
-          <a href={profile.cv} download><Download /> Descargar CV</a>
+          <a href={profile.cv} download><Download aria-hidden="true" /> Descargar CV</a>
         </Button>
 
         <button className="menu-toggle" onClick={() => setIsMenuOpen((open) => !open)} aria-expanded={isMenuOpen} aria-controls="mobile-navigation" aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}>
-          {isMenuOpen ? <X /> : <Menu />}
+          {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </div>
 

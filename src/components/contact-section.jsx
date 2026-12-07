@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react"
+import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react"
 import { profile } from "../data/profile-data"
 import { ScrollReveal } from "./scroll-reveal"
 import { Button } from "./ui/button"
@@ -14,20 +14,15 @@ export function ContactSection() {
             <p>Estoy abierto a oportunidades Full Stack, Backend .NET y Frontend React donde pueda aportar ownership, criterio técnico y cercanía con el producto.</p>
           </div>
           <div className="contact-console__actions">
-            <Button asChild size="lg"><a href={`mailto:${profile.email}`}><Mail /> Enviar correo</a></Button>
-            <Button asChild size="lg" variant="outline"><a href={profile.cv} download><Download /> Descargar CV</a></Button>
+            <Button asChild size="lg"><a href={`mailto:${profile.email}`}><Mail aria-hidden="true" /> Enviar correo</a></Button>
+            <Button asChild size="lg" variant="outline"><a href={profile.cv} download><Download aria-hidden="true" /> Descargar CV</a></Button>
             <div className="contact-socials">
-              <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin /> LinkedIn <ArrowUpRight /></a>
-              <a href={profile.github} target="_blank" rel="noreferrer"><Github /> GitHub <ArrowUpRight /></a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" /> LinkedIn <ArrowUpRight aria-hidden="true" /></a>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" /> GitHub <ArrowUpRight aria-hidden="true" /></a>
             </div>
           </div>
         </div>
       </ScrollReveal>
-      <footer className="site-footer">
-        <span className="footer-brand">&lt; K.<strong>S</strong> /&gt;</span>
-        <span><MapPin /> Pachuca de Soto, México</span>
-        <span>© 2026 {profile.name}</span>
-      </footer>
     </section>
   )
 }

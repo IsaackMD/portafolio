@@ -1,12 +1,267 @@
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es-MX" class="dark">
   <head>
+    <!-- Configuración esencial -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#071210" />
-    <meta name="description" content="Portafolio de Kevin Sánchez, Full Stack Developer especializado en React, .NET y Node.js." />
-    <title>Kevin Sánchez — Full Stack Developer</title>
+    <meta name="theme-color" content="#07090a" />
+    <meta name="color-scheme" content="dark" />
+    <script>document.documentElement.classList.add("js")</script>
+    <link
+      rel="preload"
+      as="image"
+      href="%BASE_URL%imgs/dev-workspace-night-1920.jpg"
+      imagesrcset="%BASE_URL%imgs/dev-workspace-night-960.jpg 960w, %BASE_URL%imgs/dev-workspace-night-1920.jpg 1891w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
+    <!-- SEO principal -->
+    <title>Kevin Isaac Sánchez (IsaacKMD) — Full Stack Developer | .NET, React &amp; AWS</title>
+
+    <meta
+      name="description"
+      content="Portafolio de Kevin Isaac Sánchez Benítez (IsaacKMD), Full Stack Developer especializado en React, TypeScript, C#/.NET, Node.js, PostgreSQL, Linux, Docker, CI/CD e infraestructura en AWS."
+    />
+
+    <meta
+      name="author"
+      content="Kevin Isaac Sánchez Benítez"
+    />
+
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <link
+      rel="canonical"
+      href="https://isaackmd.github.io/portafolio/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es-MX"
+      href="https://isaackmd.github.io/portafolio/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://isaackmd.github.io/portafolio/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://isaackmd.github.io/portafolio/"
+    />
+
+    <!-- Favicons & Web App Manifest -->
+    <link
+      rel="icon"
+      href="%BASE_URL%favicon.ico"
+      sizes="48x48"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="%BASE_URL%favicon.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="%BASE_URL%favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="%BASE_URL%favicon-16x16.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="%BASE_URL%apple-touch-icon.png"
+    />
+    <link
+      rel="manifest"
+      href="%BASE_URL%site.webmanifest"
+    />
+
+    <!-- Open Graph: LinkedIn, WhatsApp, Facebook -->
+    <meta property="og:type" content="website" />
+
+    <meta
+      property="og:site_name"
+      content="Kevin Sánchez (IsaacKMD) — Portafolio"
+    />
+
+    <meta
+      property="og:title"
+      content="Kevin Isaac Sánchez (IsaacKMD) — Full Stack Developer | .NET, React & AWS"
+    />
+
+    <meta
+      property="og:description"
+      content="Desarrollador Full Stack con experiencia en sistemas en producción con React, TypeScript, .NET, Node.js, PostgreSQL, Linux, Docker, Nginx, CI/CD y AWS."
+    />
+
+    <meta
+      property="og:url"
+      content="https://isaackmd.github.io/portafolio/"
+    />
+
+    <meta
+      property="og:image"
+      content="https://isaackmd.github.io/portafolio/og-image.png"
+    />
+
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta
+      property="og:image:alt"
+      content="Portafolio profesional de Kevin Isaac Sánchez Benítez — Full Stack Developer especializado en React, .NET, Node.js y AWS"
+    />
+
+    <meta property="og:locale" content="es_MX" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta
+      name="twitter:title"
+      content="Kevin Isaac Sánchez (IsaacKMD) — Full Stack Developer | .NET, React & AWS"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Desarrollo Full Stack, arquitectura backend, bases de datos relacionales, seguridad de aplicaciones e infraestructura en Linux y AWS."
+    />
+
+    <meta
+      name="twitter:image"
+      content="https://isaackmd.github.io/portafolio/og-image.png"
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content="Portafolio profesional de Kevin Isaac Sánchez Benítez — Full Stack Developer"
+    />
+
+    <!-- Identidad profesional y datos estructurados -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://isaackmd.github.io/portafolio/#website",
+            "url": "https://isaackmd.github.io/portafolio/",
+            "name": "Portafolio de Kevin Isaac Sánchez Benítez",
+            "inLanguage": "es-MX",
+            "publisher": {
+              "@id": "https://isaackmd.github.io/portafolio/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://isaackmd.github.io/portafolio/#profile",
+            "url": "https://isaackmd.github.io/portafolio/",
+            "name": "Kevin Isaac Sánchez Benítez — Full Stack Developer",
+            "inLanguage": "es-MX",
+            "isPartOf": {
+              "@id": "https://isaackmd.github.io/portafolio/#website"
+            },
+            "mainEntity": {
+              "@id": "https://isaackmd.github.io/portafolio/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://isaackmd.github.io/portafolio/#person",
+            "name": "Kevin Isaac Sánchez Benítez",
+            "alternateName": ["Kevin Sánchez", "IsaacKMD"],
+            "givenName": "Kevin Isaac",
+            "familyName": "Sánchez Benítez",
+            "jobTitle": "Full Stack Developer",
+            "description": "Desarrollador Full Stack con experiencia construyendo, manteniendo y modernizando aplicaciones web en producción con React, TypeScript, C#/.NET, Node.js, PostgreSQL, Linux, Docker y AWS.",
+            "url": "https://isaackmd.github.io/portafolio/",
+            "image": "https://isaackmd.github.io/portafolio/yo.jpg",
+            "email": "mailto:sanchezbisaack@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Pachuca de Soto",
+              "addressRegion": "Hidalgo",
+              "addressCountry": "MX"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Universidad Politécnica Metropolitana de Hidalgo"
+            },
+            "sameAs": [
+              "https://github.com/IsaackMD",
+              "https://linkedin.com/in/kisb03",
+              "https://acabeck.com"
+            ],
+            "hasCredential": [
+              {
+                "@type": "EducationalOccupationalCredential",
+                "@id": "https://isaackmd.github.io/portafolio/#aws-ccp",
+                "name": "AWS Certified Cloud Practitioner (CLF-C02)",
+                "credentialCategory": "Professional Certification",
+                "recognizedBy": {
+                  "@type": "Organization",
+                  "name": "Amazon Web Services"
+                },
+                "url": "https://www.credly.com/badges/cbbf3165-8c8c-494d-9efc-4088a20b0ec2/linked_in_profile"
+              }
+            ],
+            "knowsAbout": [
+              "Full Stack Development",
+              "Backend Architecture",
+              "React",
+              "TypeScript",
+              "JavaScript",
+              "C#",
+              ".NET 8",
+              "ASP.NET Core",
+              "Node.js",
+              "Express",
+              "PHP",
+              "Symfony",
+              "PostgreSQL",
+              "SQL Server",
+              "MongoDB",
+              "Entity Framework Core",
+              "Sequelize",
+              "Doctrine",
+              "AWS EC2",
+              "Docker",
+              "Nginx",
+              "Linux",
+              "GitHub Actions",
+              "CI/CD",
+              "Application Security"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://isaackmd.github.io/portafolio/#fitadminpro",
+            "name": "FitAdminPro",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://fitadminpro.acabeck.com/login",
+            "author": {
+              "@id": "https://isaackmd.github.io/portafolio/#person"
+            },
+            "description": "Plataforma web multi-tenant para administración de gimnasios desarrollada con React, TypeScript, .NET 8, PostgreSQL, Docker Compose y AWS EC2."
+          }
+        ]
+      }
+    </script>
   </head>
+
   <body>
     <!--
       THESIS: El portafolio se vive como una mesa de trabajo nocturna; evita el hero SaaS abstracto.
@@ -16,7 +271,9 @@
       FORM: Referencia visual suministrada por el usuario; seed user-reference-2026-09-17.
       FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
     -->
+
     <div id="root"></div>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

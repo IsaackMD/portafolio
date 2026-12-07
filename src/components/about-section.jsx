@@ -34,7 +34,7 @@ export function AboutSection() {
               description={professionalSummary}
             />
             <p>Trabajo con usuarios y especialistas para entender sus procesos y validar las soluciones. Participo desde el análisis y el modelado relacional hasta las pruebas, el despliegue y el mantenimiento en Linux. Mis fundamentos de nube están respaldados por la certificación AWS Certified Cloud Practitioner.</p>
-            <a className="outline-action" href="#experience">Conocer mi experiencia <span>→</span></a>
+            <a className="outline-action" href="#experience">Conocer mi experiencia <span aria-hidden="true">→</span></a>
           </div>
         </ScrollReveal>
 

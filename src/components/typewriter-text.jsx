@@ -4,47 +4,66 @@ import { Pause, Play } from "lucide-react"
 const motionQuery = "(prefers-reduced-motion: reduce)"
 
 function subscribeToMotion(callback) {
+  if (typeof window === "undefined") return () => {}
   const media = window.matchMedia(motionQuery)
   media.addEventListener("change", callback)
   return () => media.removeEventListener("change", callback)
 }
 
-const getMotionPreference = () => window.matchMedia(motionQuery).matches
+const getMotionPreference = () =>
+  typeof window !== "undefined" && window.matchMedia(motionQuery).matches
 
 function useWritingVisibility(ref, once, enabled) {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    if (!enabled || !("IntersectionObserver" in window)) return undefined
+    if (!enabled || typeof window === "undefined") return undefined
+    if (!("IntersectionObserver" in window)) {
+      setVisible(true)
+      return undefined
+    }
 
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting)
       if (entry.isIntersecting && once) observer.disconnect()
     }, { threshold: 0, rootMargin: "0px 0px -48px" })
-    observer.observe(ref.current)
+    if (ref.current) observer.observe(ref.current)
     return () => observer.disconnect()
   }, [ref, once, enabled])
 
-  return visible || !("IntersectionObserver" in window)
+  return visible
 }
 
 export function TypewriterText({
   text, phrases, ready = true, typeMs = 27, eraseMs = 32, holdMs = 1900, delayMs = 0, repeat = false, cursor = false,
 }) {
   const root = useRef(null)
-  const reduced = useSyncExternalStore(subscribeToMotion, getMotionPreference)
+  const reduced = useSyncExternalStore(subscribeToMotion, getMotionPreference, () => false)
   const visible = useWritingVisibility(root, !phrases, ready && !reduced)
   const [paused, setPaused] = useState(false)
-  const [pageVisible, setPageVisible] = useState(() => !document.hidden)
-  const [step, setStep] = useState({ index: 0, length: 0, phase: "start" })
+  const [hasStarted, setHasStarted] = useState(false)
+  const [pageVisible, setPageVisible] = useState(() =>
+    typeof document === "undefined" ? true : !document.hidden,
+  )
   const initial = phrases?.[0] ?? text
+  const [step, setStep] = useState(() => (
+    phrases
+      ? { index: 0, length: Array.from(initial).length, phase: "hold" }
+      : { index: 0, length: 0, phase: "start" }
+  ))
   const phrase = phrases?.[step.index] ?? text
   const letters = Array.from(phrase)
   const finished = step.phase === "done"
-  const running = ready && visible && pageVisible && !reduced && !paused && !finished
+  const running = hasStarted && ready && visible && pageVisible && !reduced && !paused && !finished
 
   useEffect(() => {
-    if (!phrases) return undefined
+    if (ready && visible && !reduced && !hasStarted) {
+      setHasStarted(true)
+    }
+  }, [ready, visible, reduced, hasStarted])
+
+  useEffect(() => {
+    if (!phrases || typeof document === "undefined") return undefined
     const update = () => setPageVisible(!document.hidden)
     document.addEventListener("visibilitychange", update)
     return () => document.removeEventListener("visibilitychange", update)
@@ -82,7 +101,7 @@ export function TypewriterText({
     return () => window.clearTimeout(timeout)
   }, [running, phrases, repeat, step, letters.length, delayMs, typeMs, holdMs, eraseMs])
 
-  const displayed = reduced ? initial : letters.slice(0, step.length).join("")
+  const displayed = (!hasStarted || reduced) ? initial : letters.slice(0, step.length).join("")
   return (
     <span ref={root} className={phrases ? "typewriter typewriter--phrases" : "typewriter"}>
       <span className="sr-only">{phrases ? [...new Set(phrases)].join(". ") : text}</span>
@@ -90,9 +109,9 @@ export function TypewriterText({
       <span className="typewriter__text" aria-hidden="true">
         {displayed}
         {cursor && running ? <span className="typewriter__caret" /> : null}
-        {!phrases && !reduced ? <span className="typewriter__space">{letters.slice(step.length).join("")}</span> : null}
+        {!phrases && hasStarted && !reduced ? <span className="typewriter__space">{letters.slice(step.length).join("")}</span> : null}
       </span>
-      {/* {phrases && ready && !reduced ? (
+      {phrases && hasStarted && !reduced ? (
         <button
           type="button"
           className="typewriter__control"
@@ -101,7 +120,7 @@ export function TypewriterText({
         >
           {paused || finished ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
         </button>
-      ) : null} */}
+      ) : null}
     </span>
   )
 }

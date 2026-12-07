@@ -102,8 +102,8 @@ export const projects = [
     demo: "https://fitadminpro.acabeck.com/login",
     accent: "cyan",
     images: [
-      { src: assetUrl("/imgs/fit-admin-pro/dashboard_fitadmin.png"), alt: "Dashboard de FitAdminPro", width: 1887, height: 928 },
-      { src: assetUrl("/imgs/fit-admin-pro/configuracion_fitadmin.png"), alt: "Configuración de FitAdminPro", width: 1676, height: 928 },
+      { src: assetUrl("/imgs/fit-admin-pro/dashboard_fitadmin-1280.jpg"), alt: "Dashboard operativo de FitAdminPro", width: 1280, height: 629 },
+      { src: assetUrl("/imgs/fit-admin-pro/configuracion_fitadmin-1280.jpg"), alt: "Configuración de sucursales en FitAdminPro", width: 1280, height: 712 },
     ],
   },
   {
@@ -125,7 +125,7 @@ export const projects = [
     technologies: ["React", "Node.js", "Express", "PostgreSQL", "WebSockets", "FCM"],
     accent: "violet",
     images: [
-      assetUrl("/imgs/Gestion_Proyectos_Tareas/Gestion_proyectos_tareas.png"),
+      { src: assetUrl("/imgs/Gestion_Proyectos_Tareas/Gestion_proyectos_tareas-1280.jpg"), alt: "Tablero Kanban del sistema de gestión de proyectos y tareas", width: 1280, height: 720 },
     ],
   },
   {
@@ -138,7 +138,7 @@ export const projects = [
     technologies: ["Python", "PostgreSQL", "Sequelize", "React", "Express"],
     accent: "amber",
     images: [
-      assetUrl("/imgs/SIRIT/SIRIT.png"),
+      { src: assetUrl("/imgs/SIRIT/SIRIT-1280.jpg"), alt: "Panel de control del sistema de inventario tecnológico SIRIT", width: 1280, height: 720 },
     ],
   },
   {

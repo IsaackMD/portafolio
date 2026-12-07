@@ -54,7 +54,7 @@ function ProjectCard({ project, index }) {
           <p className="project-card__progress"><strong>En desarrollo</strong> {project.inProgress}</p>
         ) : null}
         <div className="tag-list">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
-        {project.demo ? <a className="text-link" href={project.demo} target="_blank" rel="noreferrer">Ver demo <ExternalLink /></a> : null}
+        {project.demo ? <a className="text-link" href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Ver demo de ${project.title}`}>Ver demo <ExternalLink aria-hidden="true" /></a> : null}
       </div>
     </article>
   )
@@ -68,7 +68,7 @@ export function ProjectsSection() {
         <ScrollReveal>
           <div>
             <SectionHeading title="Proyectos con" accent="contexto." description="Productos y casos que muestran cómo pienso, construyo y llevo soluciones a operación." />
-            <a className="outline-action" href={profile.github} target="_blank" rel="noreferrer">Ver GitHub <ArrowUpRight /></a>
+            <a className="outline-action" href={profile.github} target="_blank" rel="noopener noreferrer">Ver GitHub <ArrowUpRight aria-hidden="true" /></a>
           </div>
         </ScrollReveal>
         <div className="projects-list">
